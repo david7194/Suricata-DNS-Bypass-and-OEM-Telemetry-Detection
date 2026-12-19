@@ -1,0 +1,21 @@
+# ---------------------------------------------------------------------------
+# Allowed DNS resolvers
+# SIDs: 1000101-1000102 (allowlist), 1000110 (plain-DNS bypass)
+#
+# IP allowlist covers every transport a resolver offers:
+#   TCP 53 (DNS), 443 (DoH), 853 (DoT)
+#   UDP 53 (DNS), 443 (DoH over HTTP/3), 853 (DoQ), 784 (legacy DoQ)
+#
+# DoH is allowed by resolver IP only. TLS SNI is client-controlled, so an
+# SNI-based pass rule would let a client spoof an approved name and bypass
+# all further inspection. In the recommended OPNsense configuration TLS is
+# parsed on 443, not on 853, so DoT/DoQ are IP-based as well.
+#
+# `pass` wins over `alert`, so approved flows stop all further inspection.
+# EDIT THE IP LIST IN 1000101 AND 1000102.
+# ---------------------------------------------------------------------------
+
+pass tcp $HOME_NET any -> [94.140.14.14,94.140.15.15,2a10:50c0::ad1:ff,2a10:50c0::ad2:ff] [53,443,853] (msg:"ALLOWLIST approved DNS resolver (TCP)"; sid:1000101; rev:2;)
+pass udp $HOME_NET any -> [94.140.14.14,94.140.15.15,2a10:50c0::ad1:ff,2a10:50c0::ad2:ff] [53,443,853,784] (msg:"ALLOWLIST approved DNS resolver (UDP)"; sid:1000102; rev:2;)
+
+alert dns $HOME_NET any -> !$HOME_NET 53 (msg:"DNS-BYPASS plain DNS to non-approved resolver"; flow:to_server; classtype:policy-violation; priority:2; metadata: created_at 2026_12_18, deployment Perimeter, confidence high; sid:1000110; rev:1;)

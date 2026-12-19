@@ -1,0 +1,14 @@
+# ---------------------------------------------------------------------------
+# OEM telemetry by TLS SNI (TCL/Alcatel, Lenovo)
+# SIDs: 1000403-1000404
+#
+# Xiaomi, Apple and Huawei lists live in telemetry-hosts.rules.
+# Each match below starts with a leading dot and uses `dotprefix`, so it
+# applies to names ending in .tclclouds.com or .lenovomm.com; the bare
+# domains do not match. No broad vendor suffixes are used, so normal
+# browsing and support sites are unaffected.
+# ---------------------------------------------------------------------------
+
+alert tls $HOME_NET any -> any 443 (msg:"TELEMETRY TCL/Alcatel backend (SNI)"; flow:to_server; tls.sni; content:".tclclouds.com"; dotprefix; nocase; classtype:misc-activity; priority:3; metadata: created_at 2026_12_18, deployment Perimeter, confidence medium; sid:1000403; rev:1;)
+
+alert tls $HOME_NET any -> any 443 (msg:"TELEMETRY Lenovo Mobile backend (SNI)"; flow:to_server; tls.sni; content:".lenovomm.com"; dotprefix; nocase; classtype:misc-activity; priority:3; metadata: created_at 2026_12_18, deployment Perimeter, confidence medium; sid:1000404; rev:1;)

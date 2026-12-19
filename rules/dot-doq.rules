@@ -1,0 +1,18 @@
+# ---------------------------------------------------------------------------
+# DNS bypass: DNS over TLS (DoT) and DNS over QUIC (DoQ)
+# SIDs: 1000301-1000303
+#
+# Both use port 853: DoT is TCP, DoQ is UDP (RFC 9250). UDP/784 is kept as a
+# legacy rule for early DoQ implementations.
+#
+# OPNsense's generated Suricata configuration parses TLS only on port 443
+# (its tls.detection-ports list contains 443 alone), so `alert tls ... 853`
+# never matches there. These rules use `alert tcp` and `alert udp` on the
+# fixed ports instead, which works on any Suricata build.
+# ---------------------------------------------------------------------------
+
+alert tcp $HOME_NET any -> !$HOME_NET 853 (msg:"DNS-BYPASS DoT to non-approved resolver"; flow:to_server,established; threshold: type limit, track by_src, count 1, seconds 60; classtype:policy-violation; priority:2; metadata: created_at 2026_12_18, deployment Perimeter, confidence high; reference:url,www.rfc-editor.org/rfc/rfc7858; sid:1000301; rev:2;)
+
+alert udp $HOME_NET any -> !$HOME_NET 853 (msg:"DNS-BYPASS DoQ (UDP/853, RFC 9250)"; flow:to_server; classtype:policy-violation; priority:2; metadata: created_at 2026_12_18, deployment Perimeter, confidence high; reference:url,www.rfc-editor.org/rfc/rfc9250; sid:1000302; rev:1;)
+
+alert udp $HOME_NET any -> !$HOME_NET 784 (msg:"DNS-BYPASS legacy DoQ (UDP/784)"; flow:to_server; classtype:policy-violation; priority:3; metadata: created_at 2026_12_18, deployment Perimeter, confidence medium; sid:1000303; rev:1;)

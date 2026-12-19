@@ -1,0 +1,20 @@
+name: Rules
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    env:
+      SURICATA_RUNTIME: docker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python3 -m pip install -r tests/requirements.txt
+      - name: Run offline Suricata replay
+        run: python3 tests/run_tests.py

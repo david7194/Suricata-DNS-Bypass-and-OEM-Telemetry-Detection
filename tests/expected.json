@@ -1,0 +1,184 @@
+{
+  "cases": [
+    {
+      "name": "allowlisted plain DNS",
+      "pcap": "dns-allow.pcap",
+      "alerts": [],
+      "expect_pass": true
+    },
+    {
+      "name": "allowlisted plain DNS over TCP",
+      "pcap": "dns-tcp-allow.pcap",
+      "alerts": [],
+      "expect_pass": true
+    },
+    {
+      "name": "allowlisted IPv6 DNS",
+      "pcap": "dns6-allow.pcap",
+      "alerts": [],
+      "expect_pass": true
+    },
+    {
+      "name": "plain DNS bypass",
+      "pcap": "dns-bypass.pcap",
+      "alerts": [1000110],
+      "expect_pass": false
+    },
+    {
+      "name": "DoH by known SNI",
+      "pcap": "doh-sni.pcap",
+      "alerts": [1000201],
+      "expect_pass": false
+    },
+    {
+      "name": "DoH by resolver IP",
+      "pcap": "doh-ip.pcap",
+      "alerts": [1000204],
+      "expect_pass": false
+    },
+    {
+      "name": "DoH SNI and resolver IP overlap",
+      "pcap": "doh-overlap.pcap",
+      "alerts": [1000201, 1000204],
+      "expect_pass": false
+    },
+    {
+      "name": "allowlisted DoH IP",
+      "pcap": "doh-allow-ip.pcap",
+      "alerts": [],
+      "expect_pass": true
+    },
+    {
+      "name": "approved DoH SNI on unlisted IP",
+      "pcap": "doh-approved-sni-unlisted-ip.pcap",
+      "alerts": [1000201],
+      "expect_pass": false
+    },
+    {
+      "name": "cleartext DoH host and /resolve",
+      "pcap": "doh-http-resolve.pcap",
+      "alerts": [1000211, 1000213],
+      "expect_pass": false
+    },
+    {
+      "name": "cleartext DoH /dns-query",
+      "pcap": "doh-http-query.pcap",
+      "alerts": [1000212],
+      "expect_pass": false
+    },
+    {
+      "name": "cleartext DoH lookalike host",
+      "pcap": "doh-http-lookalike.pcap",
+      "alerts": [],
+      "expect_pass": false
+    },
+    {
+      "name": "cleartext DoH nested path",
+      "pcap": "doh-http-nested.pcap",
+      "alerts": [],
+      "expect_pass": false
+    },
+    {
+      "name": "cleartext DoH query-string path",
+      "pcap": "doh-http-queryparam.pcap",
+      "alerts": [],
+      "expect_pass": false
+    },
+    {
+      "name": "cleartext DoH nested /resolve only fires host rule",
+      "pcap": "doh-http-nested-resolve.pcap",
+      "alerts": [1000211],
+      "expect_pass": false
+    },
+    {
+      "name": "cleartext DoH to approved resolver still alerts",
+      "pcap": "doh-http-approved.pcap",
+      "alerts": [1000211],
+      "expect_pass": false
+    },
+    {
+      "name": "DoT bypass",
+      "pcap": "dot-bypass.pcap",
+      "alerts": [1000301],
+      "expect_pass": false
+    },
+    {
+      "name": "allowlisted DoT",
+      "pcap": "dot-allow.pcap",
+      "alerts": [],
+      "expect_pass": true
+    },
+    {
+      "name": "DoQ bypass",
+      "pcap": "doq-bypass.pcap",
+      "alerts": [1000302],
+      "expect_pass": false
+    },
+    {
+      "name": "allowlisted DoQ",
+      "pcap": "doq-allow.pcap",
+      "alerts": [],
+      "expect_pass": true
+    },
+    {
+      "name": "allowlisted UDP/443",
+      "pcap": "udp443-allow.pcap",
+      "alerts": [],
+      "expect_pass": true
+    },
+    {
+      "name": "allowlisted UDP/784",
+      "pcap": "udp784-allow.pcap",
+      "alerts": [],
+      "expect_pass": true
+    },
+    {
+      "name": "legacy DoQ",
+      "pcap": "doq-legacy.pcap",
+      "alerts": [1000303],
+      "expect_pass": false
+    },
+    {
+      "name": "Apple telemetry",
+      "pcap": "telemetry-apple.pcap",
+      "alerts": [1000405],
+      "expect_pass": false
+    },
+    {
+      "name": "Xiaomi telemetry",
+      "pcap": "telemetry-xiaomi.pcap",
+      "alerts": [1000401],
+      "expect_pass": false
+    },
+    {
+      "name": "Huawei telemetry",
+      "pcap": "telemetry-huawei.pcap",
+      "alerts": [1000406],
+      "expect_pass": false
+    },
+    {
+      "name": "TCL telemetry",
+      "pcap": "telemetry-tcl.pcap",
+      "alerts": [1000403],
+      "expect_pass": false
+    },
+    {
+      "name": "Lenovo telemetry",
+      "pcap": "telemetry-lenovo.pcap",
+      "alerts": [1000404],
+      "expect_pass": false
+    },
+    {
+      "name": "benign TLS",
+      "pcap": "benign-tls.pcap",
+      "alerts": [],
+      "expect_pass": false
+    },
+    {
+      "name": "benign HTTP",
+      "pcap": "benign-http.pcap",
+      "alerts": [],
+      "expect_pass": false
+    }
+  ]
+}

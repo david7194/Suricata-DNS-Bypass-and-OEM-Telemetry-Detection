@@ -1,5 +1,7 @@
 # Suricata DNS Bypass and OEM Telemetry Detection
 
+[![Rules](https://github.com/david7194/Suricata-DNS-Bypass-and-OEM-Telemetry-Detection/actions/workflows/rules.yml/badge.svg)](https://github.com/david7194/Suricata-DNS-Bypass-and-OEM-Telemetry-Detection/actions/workflows/rules.yml)
+
 **TL;DR:** Alert-only Suricata rules that catch clients bypassing the configured resolver through plain DNS, DoH, DoT, DoQ, or cleartext DoH, plus OEM/Apple telemetry. One configured resolver is allowlisted; everything else is flagged. The offline replay suite covers 30 cases.
 
 The goal of these rules is to detect when a client is not using the DNS server assigned by the administrator. The rules are alert-only by default; they can be changed to block in the **Policy** tab of **Intrusion Detection** in OPNsense.

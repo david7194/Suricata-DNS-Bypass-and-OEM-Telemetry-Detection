@@ -131,7 +131,7 @@ Instead of copying the files manually, OPNsense can fetch them from this reposit
 </ruleset>
 ```
 
-Then refresh the ruleset list in **Services → Intrusion Detection → Download**, install/enable the ruleset, and reload with `configctl ids reload`. The `location` URL must end with `/`, and `prefix` must be unique among the metadata files. Use either this metadata source or the manual copy, not both. If you prefer one merged file, host it at a stable URL and list only that file in `<files>`.
+Then go to **Services → Intrusion Detection → Administration → Download**, select and enable this ruleset, and click **Download & Update Rules**. That button downloads the files and reloads Suricata, so no separate `configctl ids reload` is needed for this path. The `location` URL must end with `/` (filenames in `<files>` are concatenated to it). Use either this metadata source or the manual copy, not both. If you prefer one merged file, host it at a stable URL and list only that file in `<files>`.
 
 ## Allowlist configuration
 

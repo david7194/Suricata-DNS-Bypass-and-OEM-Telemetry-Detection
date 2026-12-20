@@ -113,6 +113,26 @@ cat rules/allowed-dns.rules rules/doh.rules rules/dot-doq.rules \
 
 Never keep both the five files and the merged file in the OPNsense rules directory; the duplicate SIDs prevent the reload.
 
+### OPNsense custom ruleset metadata (optional)
+
+Instead of copying the files manually, OPNsense can fetch them from this repository. As root, create `/usr/local/opnsense/scripts/suricata/metadata/rules/dns-bypass-telemetry.xml` with:
+
+```xml
+<?xml version="1.0"?>
+<ruleset documentation_url="https://github.com/david7194/Suricata-DNS-Bypass-and-OEM-Telemetry-Detection">
+  <location url="https://raw.githubusercontent.com/david7194/Suricata-DNS-Bypass-and-OEM-Telemetry-Detection/main/rules/" prefix="david7194-dns"/>
+  <files>
+    <file description="Allowed DNS resolvers">allowed-dns.rules</file>
+    <file description="DNS over HTTPS">doh.rules</file>
+    <file description="DNS over TLS and QUIC">dot-doq.rules</file>
+    <file description="TCL and Lenovo telemetry">telemetry-sni.rules</file>
+    <file description="Xiaomi, Apple, Huawei telemetry">telemetry-hosts.rules</file>
+  </files>
+</ruleset>
+```
+
+Then refresh the ruleset list in **Services → Intrusion Detection → Download**, install/enable the ruleset, and reload with `configctl ids reload`. The `location` URL must end with `/`, and `prefix` must be unique among the metadata files. Use either this metadata source or the manual copy, not both. If you prefer one merged file, host it at a stable URL and list only that file in `<files>`.
+
 ## Allowlist configuration
 
 The shipped allowlist is preconfigured for the AdGuard IPs (`94.140.14.14`, `94.140.15.15`, plus IPv6 addresses). Replace the allowlist to match the IP address(es) of your user/admin-defined DNS resolver, or the filtering rules will not be enforced.
